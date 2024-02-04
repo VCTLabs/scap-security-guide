@@ -9,7 +9,6 @@ dynamic = ["version"]
 dependencies = [
   "pyyaml",
   "Jinja2",
-  "setuptools"
 ]
 requires-python = ">=3.6"
 maintainers = [
@@ -38,7 +37,8 @@ Documentation = "https://complianceascode.readthedocs.io/en/latest/"
 # Instead the latest tag is selected with some heuristics added, stored in the $tag variable.
 # Then number of commits between the tag and the current head is calculated and stored in the $numcommits variable.
 # Then the HEAD short commit hash is added.
-git_describe_command = ["sh", "-c", "tag=$(git tag | grep -v '-' | sort | tail -n 1); numcommits=$(git rev-list --count $tag..HEAD); com=$(git log -1 --pretty=format:%h); echo $tag-$numcommits-$com"]
+git_describe_command = ["sh", "-c", "tag=$(git tag | grep -v '-' | sort | tail -n 1); numcommits=$(git rev-list --count $tag..HEAD); com=$(git log -1 --pretty=format:%h); echo $tag+$numcommits+$com"]
+version_scheme = "post-release"
 
 [tool.setuptools.packages.find]
 include = ["ssg*"]

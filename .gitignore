@@ -9,6 +9,8 @@
 rpmbuild
 container_build/
 build/
+tables/
+output/
 
 # Ignore docs generated API sources
 docs/api/
