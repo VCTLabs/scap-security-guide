@@ -1,0 +1,3 @@
+name: cpe:/o:rocky:rocky:8
+title: Rocky Linux 8
+check_id: installed_OS_is_rl8

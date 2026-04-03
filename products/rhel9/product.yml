@@ -60,6 +60,10 @@ centos_pkg_release: "5ccc5b19"
 centos_pkg_version: "8483c65d"
 centos_major_version: "9"
 
+rl_pkg_release: "6279464b"
+rl_pkg_version: "350d275d"
+rl_major_version: "9"
+
 journald_conf_dir_path: /etc/systemd/journald.conf.d
 sysctl_remediate_drop_in_file: true
 audit_watches_style: modern

@@ -329,6 +329,7 @@ set_no_derivatives_options() {
 	test "$_arg_derivatives" = on && return
 	if grep -q 'rhel' <<< "${_arg_product[*]}"; then
 		CMAKE_OPTIONS+=("-DSSG_CENTOS_DERIVATIVES_ENABLED:BOOL=OFF")
+		CMAKE_OPTIONS+=("-DSSG_ROCKY_LINUX_DERIVATIVES_ENABLED:BOOL=OFF")
 	fi
 }
 

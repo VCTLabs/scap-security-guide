@@ -31,3 +31,7 @@ ssg_build_html_stig_tables_per_profile(${PRODUCT} "stig_gui")
 if(SSG_CENTOS_DERIVATIVES_ENABLED)
     ssg_build_derivative_product(${PRODUCT} "centos" "centos8")
 endif()
+
+if (SSG_ROCKY_LINUX_DERIVATIVES_ENABLED)
+    ssg_build_derivative_product(${PRODUCT} "rl" "rl8")
+endif()

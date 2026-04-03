@@ -53,6 +53,9 @@ platform_package_overrides:
 reference_uris:
   cis: 'https://www.cisecurity.org/benchmark/red_hat_linux/'
 
+rl_pkg_release: "65d94130"
+rl_pkg_version: "45a8b0f7"
+rl_major_version: "10"
 
 journald_conf_dir_path: /etc/systemd/journald.conf.d
 audit_watches_style: modern

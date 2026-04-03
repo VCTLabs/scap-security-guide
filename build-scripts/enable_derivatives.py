@@ -24,8 +24,10 @@ XCCDF12_NS = ssg.constants.XCCDF12_NS
 oval_ns = ssg.constants.oval_namespace
 
 CENTOS_NOTICE_ELEMENT = ssg.xml.ElementTree.fromstring(ssg.constants.CENTOS_NOTICE)
+ROCKY_LINUX_NOTICE_ELEMENT = ssg.xml.ElementTree.fromstring(ssg.constants.ROCKY_LINUX_NOTICE)
 
 CENTOS_WARNING = 'centos_warning'
+ROCKY_LINUX_WARNING = 'rocky_linux_warning'
 
 
 def parse_args():
@@ -33,6 +35,8 @@ def parse_args():
     parser = OptionParser(usage=usage)
     parser.add_option("--enable-centos", dest="centos", default=False,
                       action="store_true", help="Enable CentOS")
+    parser.add_option("--enable-rl", dest="rl", default=False,
+                      action="store_true", help="Enable Rocky Linux")
     parser.add_option("-i", "--input", dest="input_content", default=False,
                       action="store",
                       help="INPUT can be XCCDF or Source data stream")
@@ -72,6 +76,12 @@ def main():
         warning = CENTOS_WARNING
         derivative = "CentOS"
 
+    if options.rl:
+        mapping = ssg.constants.RHEL_ROCKY_LINUX_CPE_MAPPING
+        notice = ROCKY_LINUX_NOTICE_ELEMENT
+        warning = ROCKY_LINUX_WARNING
+        derivative = "Rocky Linux"
+
     tree = ssg.xml.open_xml(options.input_content)
     root = tree.getroot()
 
@@ -88,9 +98,11 @@ def main():
         raise RuntimeError("No Benchmark found!")
 
     for namespace, benchmark in benchmarks:
-        if args[1] not in ("cs9", "cs10") and not args[1].startswith("centos"):
+        if args[1] not in ("rl8", "rl9", "rl10", "cs9", "cs10") and not args[1].startswith("centos"):
             # In all CentOS and CentOS Streams, profiles are kept because they are systems
             # intended to test content that will get into RHEL
+            # Rocky Linux is also a derivative and this hopefully builds the
+            # content.
             ssg.build_derivatives.profile_handling(benchmark, namespace)
         if not ssg.build_derivatives.add_cpes(benchmark, namespace, mapping):
             import pprint

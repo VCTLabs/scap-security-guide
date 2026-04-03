@@ -103,6 +103,10 @@ centos_pkg_release: "5ccc5b19"
 centos_pkg_version: "8483c65d"
 centos_major_version: "8"
 
+rl_pkg_release: "60287f36"
+rl_pkg_version: "6d745a60"
+rl_major_version: "8"
+
 reference_uris:
   cis: 'https://www.cisecurity.org/benchmark/red_hat_linux/'
 

@@ -349,6 +349,12 @@ RHEL_CENTOS_CPE_MAPPING = {
     "cpe:/o:redhat:enterprise_linux:10": "cpe:/o:centos:centos:10",
 }
 
+RHEL_ROCKY_LINUX_CPE_MAPPING = {
+    "cpe:/o:redhat:enterprise_linux:8": "cpe:/o:rocky:rocky:8",
+    "cpe:/o:redhat:enterprise_linux:9": "cpe:/o:rocky:rocky:9",
+    "cpe:/o:redhat:enterprise_linux:10": "cpe:/o:rocky:rocky:10",
+}
+
 CENTOS_NOTICE = \
     "<div xmlns=\"http://www.w3.org/1999/xhtml\">\n" \
     "<p>This benchmark is a direct port of a <i>SCAP Security Guide </i> " \
@@ -372,6 +378,45 @@ CENTOS_NOTICE = \
     "</ul>\n" \
     "\n" \
     "<p>Members of the <i>CentOS</i> community are invited to participate in " \
+    "<a href=\"http://open-scap.org\">OpenSCAP</a> and " \
+    "<a href=\"https://github.com/ComplianceAsCode/content\">" \
+    "SCAP Security Guide</a> development. Bug reports and patches " \
+    "can be sent to GitHub: " \
+    "<a href=\"https://github.com/ComplianceAsCode/content\">" \
+    "https://github.com/ComplianceAsCode/content</a>. " \
+    "The mailing list is at " \
+    "<a href=\"https://fedorahosted.org/mailman/listinfo/scap-security-guide\">" \
+    "https://fedorahosted.org/mailman/listinfo/scap-security-guide</a>" \
+    ".</p>" \
+    "</div>"
+
+ROCKY_LINUX_NOTICE = \
+    "<div xmlns=\"http://www.w3.org/1999/xhtml\">\n" \
+    "<p>This benchmark is a direct port of a <i>SCAP Security Guide </i> " \
+    "benchmark developed for <i>Red Hat Enterprise Linux</i>. It has been " \
+    "modified through an automated process to remove specific dependencies " \
+    "on <i>Red Hat Enterprise Linux</i> and to function with <i>Rocky Linux</i>. " \
+    "The result is a generally useful <i>SCAP Security Guide</i> benchmark " \
+    "with the following caveats:</p>\n" \
+    "<ul>\n" \
+    "<li><i>Rocky Linux</i> is not an exact copy of " \
+    "<i>Red Hat Enterprise Linux</i>. There may be configuration differences " \
+    "that produce false positives and/or false negatives. If this occurs " \
+    "please file a bug report.</li>\n" \
+    "\n" \
+    "<li><i>Rocky Linux</i> is a Linux distribution produced by the " \
+    "<i>Rocky Enterprise Software Foundation</i>. It is a free and open source " \
+    "operating system based on <i>Red Hat Enterprise Linux</i> with the goal \"to " \
+    "be fully compatible\" with its upstream commercial distribution. " \
+    "<i>Rocky Linux</i> has its own build system, compiler options, patchsets, " \
+    "and is a community supported, non-commercial operating system. " \
+    "<i>Rocky Linux</i> does not inherit certifications or evaluations from " \
+    "<i>Red Hat Enterprise Linux</i>. As such, some configuration rules (such as " \
+    "those requiring <i>FIPS 140-2</i> encryption) will continue to fail on " \
+    "<i>Rocky Linux</i>.</li>" \
+    "</ul>\n" \
+    "\n" \
+    "<p>Members of the <i>Rocky Linux</i> community are invited to participate in " \
     "<a href=\"http://open-scap.org\">OpenSCAP</a> and " \
     "<a href=\"https://github.com/ComplianceAsCode/content\">" \
     "SCAP Security Guide</a> development. Bug reports and patches " \
